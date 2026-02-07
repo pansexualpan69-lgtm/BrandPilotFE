@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect, useRef, Suspense } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import { toast } from "sonner";
 import { useAuth } from "@/contexts/AuthContext";
@@ -18,6 +18,18 @@ interface ContentData {
 }
 
 export default function PostToXPage() {
+  return (
+    <Suspense fallback={
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-xl">Loading...</div>
+      </div>
+    }>
+      <PostToXContent />
+    </Suspense>
+  );
+}
+
+function PostToXContent() {
   const searchParams = useSearchParams();
   const router = useRouter();
   const { authHeader, isAuthenticated, loading: authLoading } = useAuth();

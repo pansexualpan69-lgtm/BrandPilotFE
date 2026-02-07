@@ -12,8 +12,8 @@ const handler = NextAuth({
   callbacks: {
     async jwt({ token, account }) {
       if (account) {
-        token.accessToken = account.access_token;
-        token.accessTokenSecret = account.access_token_secret;
+        token.accessToken = account.access_token as string;
+        token.accessTokenSecret = account.access_token_secret as string;
       }
       return token;
     },
